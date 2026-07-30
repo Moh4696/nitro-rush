@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>NITRO RUSH 3D</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    width:100%; height:100%; background:#05070e; overflow:hidden;
+    font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    -webkit-user-select:none; user-select:none;
+    -webkit-tap-highlight-color:transparent; touch-action:none;
+  }
+  #gl, #hud { position:absolute; inset:0; display:block; width:100%; height:100%; }
+  #hud { pointer-events:none; }
+  #boot {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:16px; color:#8b96af; letter-spacing:.32em; font-size:12px;
+    text-transform:uppercase; background:#05070e; z-index:10; transition:opacity .5s;
+  }
+  #boot b { color:#00e5ff; font-size:30px; letter-spacing:.2em; font-style:italic; }
+  #boot.gone { opacity:0; pointer-events:none; }
+  #err {
+    position:absolute; inset:0; display:none; padding:32px; z-index:20;
+    background:#0a0d16; color:#ff6b6b; font:13px/1.6 ui-monospace, Menlo, monospace;
+    white-space:pre-wrap; overflow:auto;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+  <div id="boot"><b>NITRO RUSH 3D</b><span>building the circuit…</span></div>
+  <pre id="err"></pre>
+
+  <script type="module">
+    window.addEventListener('error', e => {
+      const el = document.getElementById('err');
+      el.style.display = 'block';
+      el.textContent = 'Startup error:\n\n' + (e.error && e.error.stack ? e.error.stack : e.message);
+      document.getElementById('boot').classList.add('gone');
+    });
+    import('./js/game.js').catch(err => {
+      const el = document.getElementById('err');
+      el.style.display = 'block';
+      el.textContent = 'Failed to load game module:\n\n' + (err && err.stack ? err.stack : err);
+      document.getElementById('boot').classList.add('gone');
+    });
+  </script>
+</body>
+</html>
